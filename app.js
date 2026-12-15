@@ -228,6 +228,9 @@ function updateImpact() {
   foodVal.textContent = `$${food}/week`;
   subVal.textContent = `$${sub}/week`;
   entVal.textContent = `$${ent}/week`;
+  sliderFood.setAttribute('aria-valuetext', `$${food} per week`);
+  sliderSub.setAttribute('aria-valuetext', `$${sub} per week`);
+  sliderEnt.setAttribute('aria-valuetext', `$${ent} per week`);
 
   const totalCut = food + sub + ent;
   const daysImproved = Math.round(totalCut * 0.6);
