@@ -99,7 +99,7 @@
       <button class="btn btn-primary btn-block" onclick="go('profile-setup')">Create Account</button>
       <p style="text-align:center; font-size:13px; color:var(--text-secondary); margin-top:20px;">
         Already a member?
-        <span style="color:var(--primary); font-weight:600; cursor:pointer;" onclick="go('login')">Log in</span>
+        <span role="button" tabindex="0" style="color:var(--primary); font-weight:600; cursor:pointer;" onclick="go('login')">Log in</span>
       </p>
     </div>
 
@@ -126,14 +126,14 @@
       </div>
 
       <div style="text-align:right; padding: 0 20px 16px;">
-        <span style="color:var(--primary); font-size:13px; font-weight:500; cursor:pointer;"
+        <span role="button" tabindex="0" style="color:var(--primary); font-size:13px; font-weight:500; cursor:pointer;"
               onclick="alert('A reset link would be sent to your email.')">Forgot password?</span>
       </div>
 
       <button class="btn btn-primary btn-block" onclick="go('dashboard')">Log In</button>
       <p style="text-align:center; font-size:13px; color:var(--text-secondary); margin-top:20px;">
         New here?
-        <span style="color:var(--primary); font-weight:600; cursor:pointer;" onclick="go('signup')">Sign up</span>
+        <span role="button" tabindex="0" style="color:var(--primary); font-weight:600; cursor:pointer;" onclick="go('signup')">Sign up</span>
       </p>
     </div>
 
@@ -171,21 +171,21 @@
             <div class="label">Weekly spending summary</div>
             <div class="sub">A quick recap every Sunday.</div>
           </div>
-          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          <div class="toggle on" role="switch" tabindex="0" aria-checked="true" aria-label="Weekly spending summary" onclick="toggleSwitch(this)"></div>
         </div>
         <div class="toggle-row">
           <div>
             <div class="label">Goal reminders</div>
             <div class="sub">Nudge me when I fall behind.</div>
           </div>
-          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          <div class="toggle on" role="switch" tabindex="0" aria-checked="true" aria-label="Goal reminders" onclick="toggleSwitch(this)"></div>
         </div>
         <div class="toggle-row">
           <div>
             <div class="label">Bill renewals</div>
             <div class="sub">Heads up before subscriptions hit.</div>
           </div>
-          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          <div class="toggle" role="switch" tabindex="0" aria-checked="false" aria-label="Bill renewals" onclick="toggleSwitch(this)"></div>
         </div>
       </div>
 
@@ -275,24 +275,24 @@
 
       <div class="section-title">
         Your Goals
-        <span class="link" onclick="go('goals')">See all</span>
+        <span class="link" role="button" tabindex="0" onclick="go('goals')">See all</span>
       </div>
       <div class="goal-scroll">
-        <div class="goal-preview" onclick="openGoal('laptop')">
+        <div class="goal-preview" role="button" tabindex="0" onclick="openGoal('laptop')">
           <div class="emoji">💻</div>
           <div class="name">New Laptop</div>
           <div class="amt">$540 / $1,200</div>
           <div class="progress-bar"><div class="fill" style="width:45%"></div></div>
           <div class="progress-label"><span>45%</span><span class="pct">Aug 10</span></div>
         </div>
-        <div class="goal-preview" onclick="openGoal('emergency')">
+        <div class="goal-preview" role="button" tabindex="0" onclick="openGoal('emergency')">
           <div class="emoji">🛟</div>
           <div class="name">Emergency Fund</div>
           <div class="amt">$400 / $500</div>
           <div class="progress-bar"><div class="fill" style="width:80%"></div></div>
           <div class="progress-label"><span>80%</span><span class="pct">May 30</span></div>
         </div>
-        <div class="goal-preview" onclick="openGoal('japan')">
+        <div class="goal-preview" role="button" tabindex="0" onclick="openGoal('japan')">
           <div class="emoji">🗼</div>
           <div class="name">Japan Trip</div>
           <div class="amt">$200 / $2,500</div>
@@ -415,7 +415,7 @@
       <h1 class="page-title" style="padding-top:12px;">Goals</h1>
       <p class="page-subtitle">3 active · $1,140 saved toward $4,200</p>
 
-      <div class="goal-card" onclick="openGoal('laptop')">
+      <div class="goal-card" role="button" tabindex="0" onclick="openGoal('laptop')">
         <div class="top">
           <div class="left">
             <div class="emoji-badge">💻</div>
@@ -433,7 +433,7 @@
         <div class="progress-label"><span>45% complete</span><span class="pct">$660 to go</span></div>
       </div>
 
-      <div class="goal-card" onclick="openGoal('emergency')">
+      <div class="goal-card" role="button" tabindex="0" onclick="openGoal('emergency')">
         <div class="top">
           <div class="left">
             <div class="emoji-badge">🛟</div>
@@ -451,7 +451,7 @@
         <div class="progress-label"><span>80% complete</span><span class="pct">$100 to go</span></div>
       </div>
 
-      <div class="goal-card" onclick="openGoal('japan')">
+      <div class="goal-card" role="button" tabindex="0" onclick="openGoal('japan')">
         <div class="top">
           <div class="left">
             <div class="emoji-badge">🗼</div>
@@ -659,7 +659,7 @@
       </div>
       <p class="page-subtitle" style="padding-top:4px;">4 new · tap any alert for details.</p>
 
-      <div class="alert warn" onclick="go('monthly')">
+      <div class="alert warn" role="button" tabindex="0" onclick="go('monthly')">
         <div class="alert-icon">⚠️</div>
         <div class="alert-body">
           <div class="alert-text">Dining is <strong>+18%</strong> vs last week</div>
@@ -667,7 +667,7 @@
         </div>
       </div>
 
-      <div class="alert behind" onclick="openGoal('laptop')">
+      <div class="alert behind" role="button" tabindex="0" onclick="openGoal('laptop')">
         <div class="alert-icon">🎯</div>
         <div class="alert-body">
           <div class="alert-text">You're 14 days behind on <strong>New Laptop</strong> goal</div>
@@ -675,7 +675,7 @@
         </div>
       </div>
 
-      <div class="alert win" onclick="openGoal('emergency')">
+      <div class="alert win" role="button" tabindex="0" onclick="openGoal('emergency')">
         <div class="alert-icon">✅</div>
         <div class="alert-body">
           <div class="alert-text">You hit <strong>80%</strong> of Emergency Fund!</div>
@@ -683,7 +683,7 @@
         </div>
       </div>
 
-      <div class="alert info" onclick="go('recurring')">
+      <div class="alert info" role="button" tabindex="0" onclick="go('recurring')">
         <div class="alert-icon">💳</div>
         <div class="alert-body">
           <div class="alert-text">Netflix renewed <strong>$15.99</strong></div>
@@ -722,7 +722,7 @@
 
       <div class="section-title">
         Top categories
-        <span class="link" onclick="go('recurring')">Recurring →</span>
+        <span class="link" role="button" tabindex="0" onclick="go('recurring')">Recurring →</span>
       </div>
       <div class="card">
         <div class="top-cat">
@@ -861,7 +861,7 @@
       <div class="setting-group">
         <div class="setting-row" style="cursor:default;">
           <span class="left"><span class="ico">🌙</span>Dark mode</span>
-          <span class="right"><div class="toggle" onclick="event.stopPropagation(); this.classList.toggle('on')"></div></span>
+          <span class="right"><div class="toggle" role="switch" tabindex="0" aria-checked="false" aria-label="Dark mode" onclick="event.stopPropagation(); toggleSwitch(this)"></div></span>
         </div>
         <button class="setting-row" onclick="alert('Data export queued — you\'ll get an email.')">
           <span class="left"><span class="ico">📁</span>Export data</span>

@@ -302,6 +302,24 @@ function updateImpact() {
 /* init once so positions are correct */
 updateImpact();
 
+/* ==========================================================================
+   Accessibility: non-button controls (role="button" / role="switch")
+   ========================================================================== */
+function toggleSwitch(el) {
+  const on = el.classList.toggle('on');
+  el.setAttribute('aria-checked', on ? 'true' : 'false');
+}
+
+/* Enter / Space activate focusable divs and spans the way they do real buttons */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target.closest && e.target.closest('[role="button"], [role="switch"]');
+  if (!el || el.tagName === 'BUTTON') return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  el.click();
+});
+
 /* Keyboard shortcut: "R" resets to splash (useful for demos) */
 document.addEventListener('keydown', (e) => {
   if (e.key === 'r' || e.key === 'R') {

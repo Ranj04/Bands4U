@@ -1033,3 +1033,12 @@ body {
 .text-secondary { color: var(--text-secondary); }
 .text-accent { color: var(--accent); }
 .text-primary-green { color: var(--primary); }
+
+/* Visible keyboard focus for interactive elements */
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="switch"]:focus-visible,
+.slider:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
