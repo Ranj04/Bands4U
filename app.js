@@ -8,24 +8,24 @@ const GOALS = {
     emoji: '💻',
     name: 'New Laptop',
     saved: 540, target: 1200,
-    deadline: 'Aug 10, 2026',
-    daysLeft: 115, behind: '14 days',
+    deadline: 'Aug 10, 2026', targetDate: new Date(2026, 7, 10),
+    daysLeft: 115, behind: '14 days', behindDays: 14,
     weekly: 45, paceMsg: 'Save <strong>$45/week</strong> to stay on track and hit your goal by Aug 10.',
   },
   emergency: {
     emoji: '🛟',
     name: 'Emergency Fund',
     saved: 400, target: 500,
-    deadline: 'May 30, 2026',
-    daysLeft: 43, behind: 'On track',
+    deadline: 'May 30, 2026', targetDate: new Date(2026, 4, 30),
+    daysLeft: 43, behind: 'On track', behindDays: 0,
     weekly: 17, paceMsg: 'You\'re ahead! Keep saving <strong>$17/week</strong> to wrap this up early.',
   },
   japan: {
     emoji: '🗼',
     name: 'Japan Trip',
     saved: 200, target: 2500,
-    deadline: 'Dec 20, 2026',
-    daysLeft: 247, behind: '22 days',
+    deadline: 'Dec 20, 2026', targetDate: new Date(2026, 11, 20),
+    daysLeft: 247, behind: '22 days', behindDays: 22,
     weekly: 65, paceMsg: 'Save <strong>$65/week</strong> to hit your goal by Dec 20.',
   },
 };
@@ -182,7 +182,8 @@ function flashToast(msg) {
 /* ==========================================================================
    Goal Impact — interactive sliders
    Model: each $1 cut per week → 0.6 days earlier (so $20 = 12 days).
-   Current pace lands 14 days behind target; sliders close that gap and can push past.
+   The current pace lands GOALS[currentGoalKey].behindDays after that goal's
+   target date; sliders close that gap and can push past.
    ========================================================================== */
 const sliderFood = document.getElementById('slider-food');
 const sliderSub = document.getElementById('slider-sub');
@@ -197,15 +198,29 @@ const labelCurDate = document.getElementById('label-current-date');
 const gapDaysLabel = document.getElementById('gap-days-label');
 const gapFill = document.getElementById('gap-fill');
 
-const TARGET_DATE = new Date(2026, 5, 1); // Jun 1, 2026
-const BASE_BEHIND_DAYS = 14;
+const impactNameEl = document.getElementById('impact-goal-name');
+const labelTargetDate = document.getElementById('label-target-date');
+
+// Timeline scale: the target sits at 25%; 14 days of gap spans 55% of the track.
+const PCT_PER_DAY = 55 / 14;
 
 function formatDate(d) {
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return `${months[d.getMonth()]} ${d.getDate()}`;
 }
 
+/* Open Goal Impact for whichever goal is currently shown in Goal Detail */
+function openImpact() {
+  const g = GOALS[currentGoalKey];
+  impactNameEl.textContent = `${g.emoji} ${g.name} — $${g.saved.toLocaleString()} / $${g.target.toLocaleString()}`;
+  labelTargetDate.textContent = formatDate(g.targetDate);
+  [sliderFood, sliderSub, sliderEnt].forEach(s => { s.value = 0; });
+  updateImpact();
+  go('goal-impact');
+}
+
 function updateImpact() {
+  const g = GOALS[currentGoalKey];
   const food = +sliderFood.value;
   const sub = +sliderSub.value;
   const ent = +sliderEnt.value;
@@ -216,18 +231,15 @@ function updateImpact() {
 
   const totalCut = food + sub + ent;
   const daysImproved = Math.round(totalCut * 0.6);
-  const netDays = BASE_BEHIND_DAYS - daysImproved; // positive = still behind, negative = ahead
+  const netDays = g.behindDays - daysImproved; // positive = still behind, negative = ahead
 
-  // Current finish = Jun 15 base; each day improved moves marker left
-  const finish = new Date(TARGET_DATE);
+  // Projected finish = target date + remaining gap; each day improved moves it earlier
+  const finish = new Date(g.targetDate);
   finish.setDate(finish.getDate() + Math.max(netDays, -30));
 
-  // Position marker along timeline.
-  // Left anchor: Jun 1 at 25%, Jun 15 at 80%. 14 days = 55% of track.
-  // 1 day ≈ 55/14 ≈ 3.93% per day
-  const pctPerDay = 55 / BASE_BEHIND_DAYS;
+  // Position marker along timeline: target at 25%, ~3.93% per day of gap.
   const clampedNetDays = Math.max(-20, Math.min(20, netDays));
-  const markerPct = Math.max(5, Math.min(92, 25 + clampedNetDays * pctPerDay));
+  const markerPct = Math.max(5, Math.min(92, 25 + clampedNetDays * PCT_PER_DAY));
   markerCurrent.style.left = markerPct + '%';
   labelCurTop.style.left = markerPct + '%';
   labelCurDate.style.left = markerPct + '%';
@@ -276,7 +288,7 @@ function updateImpact() {
     if (netDays > 0) {
       msgEl.innerHTML = `Saving <strong>$${totalCut}/week</strong> across categories brings your goal <strong>${daysImproved} days earlier</strong> — ${netDays} days still to close.`;
     } else if (netDays === 0) {
-      msgEl.innerHTML = `Saving <strong>$${totalCut}/week</strong> across categories puts you <strong>right on target</strong> for Jun 1.`;
+      msgEl.innerHTML = `Saving <strong>$${totalCut}/week</strong> across categories puts you <strong>right on target</strong> for ${formatDate(g.targetDate)}.`;
     } else {
       msgEl.innerHTML = `Saving <strong>$${totalCut}/week</strong> finishes your goal <strong>${Math.abs(netDays)} days early</strong>. 🎉`;
     }

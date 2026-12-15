@@ -581,7 +581,7 @@
         </div>
       </div>
 
-      <button class="btn btn-primary btn-block" onclick="go('goal-impact')">View Goal Impact →</button>
+      <button class="btn btn-primary btn-block" onclick="openImpact()">View Goal Impact →</button>
     </div>
 
     <!-- ===================================================================
@@ -597,7 +597,7 @@
       </div>
 
       <div class="impact-header">
-        <div class="name">💻 New Laptop — $540 / $1,200</div>
+        <div class="name" id="impact-goal-name">💻 New Laptop — $540 / $1,200</div>
         <div class="sub">See how small cuts move your finish line.</div>
       </div>
 
@@ -608,10 +608,10 @@
           <div class="gap-fill" id="gap-fill" style="left:25%; right:20%;"></div>
           <div class="label-t target">Target</div>
           <div class="marker target"></div>
-          <div class="label-b target">Jun 1</div>
+          <div class="label-b target" id="label-target-date">Aug 10</div>
           <div class="label-t current" id="label-current-top">Current</div>
           <div class="marker current" id="marker-current"></div>
-          <div class="label-b current" id="label-current-date">Jun 15</div>
+          <div class="label-b current" id="label-current-date">Aug 24</div>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary); margin-top:6px;">
           <span>Goal month</span>
@@ -670,7 +670,7 @@
       <div class="alert behind" onclick="openGoal('laptop')">
         <div class="alert-icon">🎯</div>
         <div class="alert-body">
-          <div class="alert-text">You're 3 days behind on <strong>New Laptop</strong> goal</div>
+          <div class="alert-text">You're 14 days behind on <strong>New Laptop</strong> goal</div>
           <div class="alert-time">Yesterday</div>
         </div>
       </div>
